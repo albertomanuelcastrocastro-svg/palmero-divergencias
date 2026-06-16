@@ -244,7 +244,9 @@ def divergencias_todos():
             except Exception as e:
                 resultado[symbol][label] = {"error": str(e)}
     return jsonify(resultado)
-
+@app.route("/divergencias/t/<bust>")
+def divergencias_nocache(bust):
+    return divergencias_todos()
 
 @app.route("/")
 def home():
